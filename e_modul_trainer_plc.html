@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Modul: Trainer PLC & Elektro-Pneumatik</title>
+  <meta name="description" content="E-modul sederhana untuk praktik trainer PLC dan sistem elektro-pneumatik — ringkas, interaktif, dan mobile-friendly." />
+  <style>
+    /* Minimal, clean styling (no external libs) */
+    :root{--accent:#0466c8;--muted:#6b7280;--bg:#f8fafc;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#111}
+    .container{max-width:980px;margin:28px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#0096c7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+    nav a{padding:8px 12px;background:var(--card);border-radius:8px;text-decoration:none;color:var(--accent);border:1px solid rgba(4,102,200,0.08);font-weight:600}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04);border:1px solid rgba(15,23,42,0.03)}
+    .two{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    @media (max-width:880px){.two{grid-template-columns:1fr}}
+    h2{margin:0 0 8px}
+    ul{margin:8px 0 0;padding-left:18px}
+    .diagram{width:100%;height:200px;background:linear-gradient(180deg,#eef2ff,#fff);display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px dashed rgba(4,102,200,0.06);color:var(--muted)}
+    .steps ol{padding-left:18px}
+    .worksheet table{width:100%;border-collapse:collapse;margin-top:8px}
+    .worksheet td,.worksheet th{border:1px solid #eee;padding:8px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+    .muted{color:var(--muted)}
+    .quiz .q{margin:12px 0}
+    .quiz button{margin-top:8px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .code{background:#0f172a;color:#f8fafc;padding:10px;border-radius:8px;font-family:monospace;font-size:13px;overflow:auto}
+    .topbar{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">PLC</div>
+      <div>
+        <h1>E‑Modul: Trainer PLC & Elektro‑Pneumatik</h1>
+        <p class="lead">Modul interaktif singkat untuk praktik mandiri menggunakan trainer PLC — berisi tutorial, lembar kerja, simulasi kecil, dan kuis.</p>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#trainer">Trainer</a>
+      <a href="#praktikum">Praktikum</a>
+      <a href="#worksheet">Lembar Kerja</a>
+      <a href="#quiz">Kuis</a>
+      <a href="#resources">Resources</a>
+    </nav>
+
+    <main class="grid">
+
+      <section id="overview" class="card">
+        <div class="topbar">
+          <div>
+            <h2>Ringkasan Modul</h2>
+            <div class="small muted">Level: XII Teknik Elektronika Industri • Durasi praktik: 3–4 jam</div>
+          </div>
+          <div>
+            <a class="btn" id="downloadPdf">Download PDF</a>
+          </div>
+        </div>
+
+        <p class="muted">Tujuan: setelah menyelesaikan modul ini siswa dapat merancang program PLC sederhana, menghubungkan I/O trainer, menjalankan kontrol elektro‑pneumatik, dan memantau via HMI sederhana.</p>
+
+        <div style="margin-top:12px">
+          <strong>Kompetensi yang dicapai</strong>
+          <ul>
+            <li>Mendesain program PLC untuk ON/OFF actuator</li>
+            <li>Menghubungkan wiring I/O trainer</li>
+            <li>Mengoperasikan HMI dasar dan monitoring</li>
+            <li>Menerapkan SOP keselamatan praktikum</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="two">
+        <div class="card" id="trainer">
+          <h2>Pelajari Trainer</h2>
+          <p class="muted">Gambaran singkat unit trainer dan fungsi setiap komponen.</p>
+          <div class="diagram">[Gambar/Foto Trainer — ganti dengan gambar nyata]</div>
+
+          <h3 style="margin-top:12px">Bagian penting</h3>
+          <ul>
+            <li>Power supply & indikator</li>
+            <li>Terminal input (sensor, tombol)</li>
+            <li>Terminal output (solenoid valve, lampu)</li>
+            <li>Port komunikasi untuk HMI / IoT</li>
+          </ul>
+
+          <h3 style="margin-top:12px">SOP singkat</h3>
+          <ol>
+            <li>Pastikan power OFF saat wiring</li>
+            <li>Cek polaritas dan konektor</li>
+            <li>Nyalakan power, lakukan pemeriksaan awal</li>
+            <li>Jalankan program uji sederhana</li>
+          </ol>
+        </div>
+
+        <aside class="card">
+          <h3>Video Demo</h3>
+          <div style="background:#000;border-radius:8px;overflow:hidden">
+            <!-- Replace the src with your video link or embed -->
+            <video controls width="100%" poster="" style="display:block">
+              <source src="" type="video/mp4">
+              Video demo belum ditambahkan. Ganti atribut src dengan file video (.mp4) atau embed YouTube.
+            </video>
+          </div>
+
+          <h3 style="margin-top:12px">Quick Links</h3>
+          <div class="small">
+            <div class="muted">Download:</div>
+            <a href="#" class="small">Skema wiring (PDF)</a><br>
+            <a href="#" class="small">Form Lembar Praktik (Excel)</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="praktikum" class="card steps">
+        <h2>Praktikum: Contoh 1 — ON/OFF Solenoid</h2>
+        <p class="muted">Durasi: 30–45 menit</p>
+        <h3>Alat & Bahan</h3>
+        <ul>
+          <li>Trainer PLC</li>
+          <li>Kabel jumper</li>
+          <li>Solenoid valve (1)</li>
+          <li>Push button dan sensor</li>
+        </ul>
+
+        <h3>Langkah-langkah</h3>
+        <ol>
+          <li>Matikan power. Sambungkan input tombol ke I0 dan output solenoid ke Q0.</li>
+          <li>Nyalakan power. Buka software PLC dan hubungkan ke trainer.</li>
+          <li>Tulis program: jika tombol ditekan maka Q0 = 1.</li>
+          <li>Download program ke PLC, jalankan mode RUN.</li>
+          <li>Amati aksi solenoid. Catat waktu respons dan masalah jika ada.</li>
+        </ol>
+
+        <h3>Pengukuran & Laporan</h3>
+        <p class="muted">Isi Lembar Kerja: waktu ON/OFF, kesalahan wiring, dan refleksi perbaikan.</p>
+      </section>
+
+      <section id="worksheet" class="card worksheet">
+        <h2>Lembar Kerja Praktik (Contoh)</h2>
+        <table>
+          <tr><th>No</th><th>Parameter</th><th>Hasil / Catatan</th></tr>
+          <tr><td>1</td><td>Waktu respons (ms)</td><td></td></tr>
+          <tr><td>2</td><td>Status I0 saat idle</td><td></td></tr>
+          <tr><td>3</td><td>Masalah yang ditemui</td><td></td></tr>
+          <tr><td>4</td><td>Perbaikan yang dilakukan</td><td></td></tr>
+        </table>
+        <p style="margin-top:10px"><strong>Instruksi:</strong> Salin tabel ini ke catatan praktikummu lalu isi selama praktik berlangsung.</p>
+      </section>
+
+      <section id="quiz" class="card quiz">
+        <h2>Kuis Singkat</h2>
+        <div class="q" id="q1">
+          <div><strong>1.</strong> Apa singkatan dari PLC?</div>
+          <label><input type="radio" name="q1" value="a"> Programmable Logic Controller</label><br>
+          <label><input type="radio" name="q1" value="b"> Power Load Circuit</label>
+        </div>
+
+        <div class="q" id="q2">
+          <div><strong>2.</strong> Terminal output PLC biasanya untuk?</div>
+          <label><input type="radio" name="q2" value="a"> Sensor</label><br>
+          <label><input type="radio" name="q2" value="b"> Aktuator (mis. solenoid)</label>
+        </div>
+
+        <button class="btn" id="submitQuiz">Kirim Jawaban</button>
+        <div id="quizResult" style="margin-top:10px"></div>
+      </section>
+
+      <section id="resources" class="card">
+        <h2>Resources & Pengembangan</h2>
+        <ul>
+          <li>Link ke manual PLC (ganti dengan link resmi vendor)</li>
+          <li>Folder contoh program (copy ke flashdisk setiap kelompok)</li>
+          <li>Video troubleshooting singkat</li>
+        </ul>
+
+        <h3 style="margin-top:8px">Export & Print</h3>
+        <p class="muted">Untuk membuat versi offline: buka halaman ini di browser → Print → Save as PDF. Atau gunakan tombol "Download PDF" di atas jika sudah digenerate di server.</p>
+
+        <h3 style="margin-top:8px">Catatan untuk guru</h3>
+        <ul>
+          <li>Sesuaikan soal kuis dan lembar kerja dengan KD kelas.</li>
+          <li>Tambahkan rubrik penilaian praktikum di bagian teacher notes.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      Dibuat oleh: Davin Fauzan • Versi: 1.0 • Template HTML sederhana — ganti konten gambar/video dengan aset nyata trainer.
+    </footer>
+  </div>
+
+  <script>
+    // Simple quiz logic
+    document.getElementById('submitQuiz').addEventListener('click', function(){
+      const a1 = document.querySelector('input[name=q1]:checked');
+      const a2 = document.querySelector('input[name=q2]:checked');
+      let score = 0;
+      if(a1 && a1.value==='a') score += 1;
+      if(a2 && a2.value==='b') score += 1;
+      const out = document.getElementById('quizResult');
+      out.innerHTML = '<strong>Hasil:</strong> '+score+' / 2';
+      if(score<2) out.innerHTML += '<div class="muted">Coba ulang atau baca ulang bagian trainer & praktikum.</div>';
+    });
+
+    // Download PDF (client-side suggestion)
+    document.getElementById('downloadPdf').addEventListener('click', function(){
+      alert('Untuk export ke PDF: buka menu Print di browser dan pilih "Save as PDF". Jika mau, saya bisa bantu buatkan versi PDF siap cetak.');
+    });
+
+    // Small helpers: smooth scroll for nav
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const id = this.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
